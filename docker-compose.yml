@@ -1,0 +1,29 @@
+version: '3'
+
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: clinic_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: clinic_booking
+    ports:
+      - "3307:3306"
+    volumes:
+      - clinic_mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: clinic_phpmyadmin
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: mysql
+
+volumes:
+  clinic_mysql_data:
+    external: true
+    name: 931d8c3ccf6d759c1c17c0eb72e8abf2fac238ccdf773b69950887759e480630

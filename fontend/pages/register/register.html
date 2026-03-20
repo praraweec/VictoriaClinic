@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria Clinic | Register</title>
+    <link rel="stylesheet" href="../../assets/auth.css">
+</head>
+
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>VICTORIA CLINIC</h1>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="form-input">
+            <div class="header-form">First Name</div>
+            <input class="form" name="firstname" type="text" placeholder="John">
+        </div>
+
+        <div class="form-input">
+            <div class="header-form">Last Name</div>
+            <input class="form" name="lastname" type="text" placeholder="Doe">
+        </div>
+
+        <div class="form-input">
+            <div class="header-form">Age</div>
+            <input class="form" name="age" type="number" min="0" max="100">
+        </div>
+
+        <div class="form-input">
+            <div class="header-form">Gender</div>
+            <div class="gender">
+                <label><input name="gender" type="radio" value="ชาย"> ชาย</label>
+                <label><input name="gender" type="radio" value="หญิง"> หญิง</label>
+                <label><input name="gender" type="radio" value="อื่น ๆ"> อื่น ๆ</label>
+            </div>
+        </div>
+
+        <div class="form-input">
+            <div class="header-form">Phone Number</div>
+            <input class="form" name="phone" type="text" placeholder="08x-xxxxxxx">
+        </div>
+
+        <div class="form-input">
+            <div class="header-form">Email Address</div>
+            <input class="form" name="Email" type="text" placeholder="your@email.com">
+        </div>
+
+        <div class="form-input">
+            <div class="header-form">Secret Password</div>
+            <input class="form" name="password" id="password" type="password" placeholder="••••••••">
+            <button type="button" id="togglePasswordBtn" class="btn-secondary auth-toggle" onclick="togglePassword()">ดูรหัสผ่าน</button>
+        </div>
+
+        <div class="center">
+            <button onclick="submitData()" class="button btn-submit">SIGN UP</button>
+            <p style="margin-top: 20px; font-size: 13px; color: #7c8aa2; text-align: center;">
+                Already a member? <a href="../login/login.html" style="text-decoration: none;">SIGN IN</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="../../JS/validate.js"></script>
+    <script src="register.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria Clinic | Login</title>
+    <link rel="stylesheet" href="../../assets/auth.css">
+</head>
+
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>VICTORIA CLINIC</h1>
+        </div>
+
+        <div id="message" class="message" style="display: none;"></div>
+
+        <div class="form-input">
+            <div class="header-form">Email Address</div>
+            <input class="form" name="Email" type="text" placeholder="your@email.com">
+        </div>
+
+        <div class="form-input">
+            <div class="header-form">Secret Password</div>
+            <input class="form" name="password" id="password" type="password" placeholder="••••••••">
+        </div>
+
+        <div class="center">
+            <button type="button" id="togglePasswordBtn" class="btn-secondary auth-toggle"
+                onclick="togglePassword()">ดูรหัสผ่าน</button>
+            <button onclick="login()" class="btn-submit">SIGN IN</button>
+            <p style="margin-top: 20px; font-size: 13px; color: #7c8aa2; text-align: center;">
+                Not a member? <a href="../register/register.html" style="text-decoration: none;">CREATE ACCOUNT</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="../../JS/api.js"></script>
+    <script src="../../JS/validate.js"></script>
+    <script src="login.js"></script>
+</body>
+
+</html>

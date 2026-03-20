@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มนัดหมาย - Victoria Clinic</title>
+    <link rel="stylesheet" href="../../assets/home.css">
+    <link rel="stylesheet" href="../../assets/appointment.css">
+</head>
+
+<body>
+    <div class="container appointment-shell">
+        <div class="appointment-hero">
+            <span class="eyebrow">New Booking</span>
+            <h2 class="mb-4">จองนัดหมายใหม่</h2>
+            <p>เลือกบริการ คุณหมอ วันนัด และช่วงเวลาที่สะดวกได้ในขั้นตอนเดียว</p>
+        </div>
+
+        <form id="appointmentForm" class="appointment-form">
+            <div class="form-group">
+                <label for="serviceSelect">เลือกบริการ:</label>
+                <select id="serviceSelect" class="form-control" required>
+                    <option value="">-- กำลังโหลดรายการบริการ... --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="staffSelect">เลือกคุณหมอ:</label>
+                <select id="staffSelect" class="form-control" required>
+                    <option value="">-- กรุณาเลือกบริการก่อน --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="appointment_date">วันที่นัดหมาย:</label>
+                <input type="date" id="appointment_date" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>เลือกเวลาที่ว่าง:</label>
+                <div id="timeSlotsContainer" class="time-slots-grid"></div>
+
+                <input type="hidden" id="selectedTime" name="selectedTime" required>
+                <input type="hidden" id="selectedSlotId" name="selectedSlotId" required>
+            </div>
+
+            <div class="btn-group mt-4">
+                <button type="submit" class="btn-submit">ยืนยันการนัดหมาย</button>
+                <a href="../home/home.html" class="btn-cancel text-decoration-none">ยกเลิก</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="createappointment.js"></script>
+</body>
+
+</html>

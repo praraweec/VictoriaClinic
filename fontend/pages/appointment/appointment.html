@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria Clinic | My Appointments</title>
+    <link rel="stylesheet" href="../../assets/home.css">
+    <link rel="stylesheet" href="../../assets/appointment.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">VICTORIA CLINIC</div>
+        <button onclick="location.href='../home/home.html'" class="btn-logout">Back</button>
+    </nav>
+
+    <main class="appointment-container">
+        <header class="welcome">
+            <h2>รายการ <span class="txt-pink">นัดหมายของคุณ</span></h2>
+            <p>ตรวจสอบสถานะ ดูวันเวลา และจัดการนัดหมายทั้งหมดของคุณได้จากหน้านี้</p>
+        </header>
+
+        <table class="appointment-table">
+            <thead>
+                <tr>
+                    <th>วันที่</th>
+                    <th>เวลา</th>
+                    <th>หัตถการ</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
+                </tr>
+            </thead>
+            <tbody id="appointment-list"></tbody>
+        </table>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="../../JS/api.js"></script>
+    <script src="myappointment.js"></script>
+</body>
+
+</html>

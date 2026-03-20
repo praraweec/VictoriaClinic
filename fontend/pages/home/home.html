@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria Clinic | Home</title>
+    <link rel="stylesheet" href="../../assets/home.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">VICTORIA CLINIC</div>
+        <button onclick="Logout()" class="btn-logout">Logout</button>
+    </nav>
+
+    <main class="container">
+        <div class="welcome">
+            <h1>สวัสดีคุณ <span id="user-name">ลูกค้า</span> ยินดีต้อนรับสู่ <span class="txt-pink">Victoria Clinic</span></h1>
+            <p>ดูแลผิวและความมั่นใจของคุณใในราคาที่เป็นมิตร</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="card item-pink" onclick="window.location.href='../treatment/treatment.html'">
+                <span class="icon">✨</span>
+                <h3>ดูหัตถการทั้งหมด</h3>
+                <p>สำรวจบริการและราคา</p>
+            </div>
+
+            <div class="card item-yellow" onclick="window.location.href='../appointment/appointment.html'">
+                <span class="icon">🗓️</span>
+                <h3>นัดของฉัน</h3>
+                <p>ดูสถานะนัดหมายหรือยกเลิกนัด</p>
+            </div>
+        </div>
+
+        <div class="button-group-modern">
+            <a href="../appointment/createappointment.html" class="btn-main btn-pink">
+                <span>จองนัดหมายใหม่</span>
+            </a>
+            <a href="../appointment/reappointment.html" class="btn-main btn-blue">
+                <span>เลื่อนนัดหมาย</span>
+            </a>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="../../JS/api.js"></script>
+    <script src="home.js"></script>
+</body>
+
+</html>

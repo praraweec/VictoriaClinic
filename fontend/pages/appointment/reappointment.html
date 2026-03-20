@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เลื่อนนัดหมาย - Victoria Clinic</title>
+    <link rel="stylesheet" href="../../assets/home.css">
+    <link rel="stylesheet" href="../../assets/appointment.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="treatment-page">
+    <div class="container appointment-shell">
+        <div class="appointment-hero">
+            <span class="eyebrow">Reschedule</span>
+            <h2 class="txt-pink">เลื่อนนัดหมาย</h2>
+            <p>เลือกนัดเดิม แล้วเปลี่ยนเป็นวันและเวลาที่เหมาะกับคุณมากกว่า</p>
+        </div>
+
+        <div class="appointment-panel">
+            <form id="reappointmentForm" class="appointment-form">
+                <div class="form-group">
+                    <label for="appointmentSelect">นัดหมายที่ต้องการเลื่อน:</label>
+                    <select id="appointmentSelect" class="form-control">
+                        <option value="">-- กำลังโหลดรายการนัดหมาย --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>บริการที่เลือกไว้:</label>
+                    <p id="displayService" class="service-pill">โปรดเลือกนัดหมาย</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment_date">เลือกวันที่ใหม่:</label>
+                    <input type="date" id="appointment_date" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>เลือกเวลาใหม่:</label>
+                    <div id="timeSlotsContainer" class="time-slots-grid"></div>
+                </div>
+
+                <input type="hidden" id="selectedSlotId">
+                <input type="hidden" id="staffId">
+
+                <div class="button-group-reappointment">
+                    <button type="submit" class="btn-main btn-pink">ยืนยันการเลื่อนนัด</button>
+                    <a href="appointment.html" class="btn-blue-outline">ยกเลิก</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="reappointment.js"></script>
+</body>
+
+</html>
