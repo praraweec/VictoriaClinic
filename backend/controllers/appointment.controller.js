@@ -1,3 +1,4 @@
+// เช็คว่าหมอว่างวันนี้เวลานี้ไหม
 const hasBookedSlotConflict = async (conn, { staff_id, appointment_date, slot_id, exclude_appointment_id = null }) => {
     const sql = `
         SELECT appointment_id

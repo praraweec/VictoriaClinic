@@ -73,7 +73,6 @@ const login = async (req, res) => {
 
     // 2. ตรวจสอบรหัสผ่าน
     if (user.password === password) {
-        // ล็อกอินสำเร็จ: ส่ง user_id และ firstname กลับไปด้วย
         res.json({
             message: "login สำเร็จ",
             user_id: user.user_id,

@@ -6,7 +6,6 @@ const api = {
         register: (data) => axios.post(`${BASE_URL}/users/register`, data),
     },
     bookings: {
-        // ตรวจสอบว่าในไฟล์ index.js (Backend) ใช้คำว่า /appointment หรือ /appointments (เติม s ไหม?)
         create: (data) => axios.post(`${BASE_URL}/appointment/createappointment`, data),
         getAll: () => axios.get(`${BASE_URL}/appointment/getAllappointment`),
         cgetOccupied: (staffId, date) => axios.get(`${BASE_URL}/appointment/occupied?staff_id=${staffId}&date=${date}`),
@@ -20,6 +19,6 @@ const api = {
         getAll: () => axios.get(`${BASE_URL}/services/getAllservices`)
     },
     staff: {
-        getAll: () => axios.get(`${BASE_URL}/staff/getallstaffs`), // ดึงรายชื่อหมอทั้งหมด
+        getAll: () => axios.get(`${BASE_URL}/staff/getallstaffs`),
     },
 };

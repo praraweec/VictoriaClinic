@@ -1,7 +1,7 @@
 window.onload = async () => {
     await loadUserAppointments();
 };
-
+// แปลงวันที่เป็น ปีเดือนวัน
 function toInputDateString(value) {
     if (!value) {
         return '';
@@ -17,13 +17,14 @@ function toInputDateString(value) {
     const day = String(date.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
 }
-
+// วัน-เดือน-ปี
 function toDisplayDateString(value) {
     const inputDate = toInputDateString(value);
     if (!inputDate) {
         return '';
     }
 
+    // แยกปีเดือนวัน
     const [year, month, day] = inputDate.split('-');
     return `${day}/${month}/${year}`;
 }
@@ -33,17 +34,18 @@ function getSelectedAppointmentOption() {
     return appointmentSelect.options[appointmentSelect.selectedIndex];
 }
 
+// ห้ามเลือกวันก่อนหน้า
 function enforceMinReappointmentDate(showAlert = false) {
     const selectedOption = getSelectedAppointmentOption();
     const originalDate = selectedOption?.getAttribute('data-date');
     const appointmentDateInput = document.getElementById('appointment_date');
-
+    // ไม่มีวันเดิม
     if (!originalDate) {
         return true;
     }
 
     appointmentDateInput.min = originalDate;
-
+    // เช็คว่าผู้ใช้เลือกวันผิดไหม
     if (appointmentDateInput.value && appointmentDateInput.value < originalDate) {
         appointmentDateInput.value = originalDate;
         document.getElementById('selectedSlotId').value = '';
@@ -61,19 +63,21 @@ function enforceMinReappointmentDate(showAlert = false) {
 
     return true;
 }
-
+// โหลดนัดผู้ใช้
 async function loadUserAppointments() {
     const userId = localStorage.getItem('user_id');
     const appointmentSelect = document.getElementById('appointmentSelect');
 
     try {
+        // ดูนัดของผู้ใช้คนนี้
         const response = await axios.get(`http://localhost:8000/appointment/${userId}/getappointment_byID`);
         let html = '<option value="">-- เลือกนัดหมายที่ต้องการเลื่อน --</option>';
-
+        // ลูปเช็คนัดว่ามีสถานะอะไร
         response.data.forEach((appt) => {
             if (appt.status === 'booked') {
                 const appointmentDate = toInputDateString(appt.appointment_date);
                 const dateStr = toDisplayDateString(appt.appointment_date);
+                // เก็บค่าข้อมูลนัดในตัวเลือก
                 html += `<option value="${appt.appointment_id}"
                             data-staff="${appt.staff_id}"
                             data-service="${appt.service_name}"
@@ -90,23 +94,26 @@ async function loadUserAppointments() {
         console.error("Load error", err);
     }
 }
-
+// ถ้าผู้ใช้เลือกนัดใหม่
 document.getElementById('appointmentSelect').addEventListener('change', (e) => {
     const selectedOption = e.target.options[e.target.selectedIndex];
+    // ดึงข้อมูลนัดจากตัวเลือกที่ผู้ใช้เลือก
     const serviceName = selectedOption.getAttribute('data-service');
     const staffId = selectedOption.getAttribute('data-staff');
     const originalDate = selectedOption.getAttribute('data-date');
-
+    // แสดง
     document.getElementById('displayService').innerText = serviceName || 'โปรดเลือกนัดหมาย';
     document.getElementById('staffId').value = staffId || '';
     document.getElementById('selectedSlotId').value = '';
+    // ห้ามเลือกวันก่อนหน้า
     document.getElementById('appointment_date').min = originalDate || '';
     document.getElementById('appointment_date').value = originalDate || '';
+    // ส่งไปตรวจวัน
     enforceMinReappointmentDate(false);
 
     updateAvailableSlots();
 });
-
+// เปลี่ยนวัน เช็ค โหลดเวลา
 document.getElementById('appointment_date').addEventListener('change', () => {
     if (!enforceMinReappointmentDate(true)) {
         updateAvailableSlots();
@@ -116,8 +123,9 @@ document.getElementById('appointment_date').addEventListener('change', () => {
     document.getElementById('selectedSlotId').value = '';
     updateAvailableSlots();
 });
-
+// สร้างปุ่มเวลาใหม่
 async function updateAvailableSlots() {
+    // ดึงข้อมูลจากหน้าเว็บ
     const appointmentId = document.getElementById('appointmentSelect').value;
     const selectedOption = getSelectedAppointmentOption();
     const staffId = document.getElementById('staffId').value;
@@ -137,14 +145,15 @@ async function updateAvailableSlots() {
             params: {
                 staff_id: staffId,
                 date,
+                // ไม่นับเวลาของนัดนี้
                 exclude_appointment_id: appointmentId || undefined
             }
         });
         const occupiedTimes = occupiedRes.data;
-
+        // เอาเวลาทั้งหมด
         const allSlotsRes = await axios.get('http://localhost:8000/appointment/timeslots');
         const allSlots = allSlotsRes.data;
-
+        // สร้างปุ่ม
         allSlots.forEach((slot) => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -152,7 +161,7 @@ async function updateAvailableSlots() {
 
             const displayTime = slot.start_time.substring(0, 5);
             btn.innerText = displayTime;
-
+            // เช็คเวลา
             const isOccupied = occupiedTimes.some((occTime) => occTime.substring(0, 5) === displayTime);
             const isOriginalSlot = originalDate === date && originalTime === displayTime;
 
@@ -174,9 +183,10 @@ async function updateAvailableSlots() {
     }
 }
 
+// เปลี่ยนนนัด
 document.getElementById('reappointmentForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-
+    // เอาค่ามาจากที่ผู้ใช้เลือก
     const appointmentId = document.getElementById('appointmentSelect').value;
     const selectedOption = getSelectedAppointmentOption();
     const newDate = document.getElementById('appointment_date').value;

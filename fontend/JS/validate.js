@@ -22,5 +22,5 @@ const validateData = (userData) => {
         errors.push('รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร');
     }
 
-    return errors; // ส่งรายการ Error กลับไป
+    return errors;
 }
