@@ -74,6 +74,7 @@ async function loadStaffs() {
     }
 }
 
+//เลือกเวลา
 async function updateAvailableSlots() {
     const staffId = document.getElementById('staffSelect').value;
     const date = document.getElementById('appointment_date').value;
@@ -88,6 +89,7 @@ async function updateAvailableSlots() {
     }
 
     try {
+        // ดึงเวลากับหมอที่มีนัดแล้ว
         const occupiedRes = await axios.get(`http://localhost:8000/appointment/occupied?staff_id=${staffId}&date=${date}`);
         const occupiedTimes = occupiedRes.data;
 
@@ -103,21 +105,23 @@ async function updateAvailableSlots() {
 
             const displayTime = slot.start_time.substring(0, 5);
             btn.innerText = displayTime;
-
-            const isOccupied = occupiedTimes.some((occTime) => occTime.substring(0, 5) === displayTime);
+            // เช็คว่าเวลานี้โดนจองไปหรือยัง
+            const isOccupied = occupiedTimes.some((occTime) =>
+                occTime.substring(0, 5) === displayTime);
 
             if (isOccupied) {
                 btn.disabled = true;
                 btn.classList.add('occupied');
             } else {
                 btn.onclick = () => {
-                    document.querySelectorAll('#timeSlotsContainer .slot-btn').forEach((item) => item.classList.remove('active'));
+                    document.querySelectorAll('#timeSlotsContainer .slot-btn')
+                        .forEach((item) => item.classList.remove('active'));
                     btn.classList.add('active');
                     document.getElementById('selectedTime').value = displayTime;
                     document.getElementById('selectedSlotId').value = slot.slot_id;
                 };
             }
-
+            // เพิ่มปุ่ม
             container.appendChild(btn);
         });
     } catch (err) {
@@ -125,8 +129,13 @@ async function updateAvailableSlots() {
     }
 }
 
+
+// ผู้ใช้เปลี่ยนค่า เปลี่ยนหมอ เปลี่ยนวัน
+// เปลี่ยนหมอ
 document.getElementById('staffSelect').addEventListener('change', updateAvailableSlots);
+// เปลี่ยนวัน
 document.getElementById('appointment_date').addEventListener('change', () => {
+    // ตรวจว่าวันย้อนหลังไหม
     if (!enforceMinAppointmentDate(true)) {
         updateAvailableSlots();
         return;
@@ -162,7 +171,7 @@ document.getElementById('appointmentForm').addEventListener('submit', async (e) 
         });
         return;
     }
-
+    // ถ้าวันที่ย้อนหลัง
     if (!enforceMinAppointmentDate(true) || appointmentDate < getTodayInputDate()) {
         return;
     }
